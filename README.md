@@ -38,3 +38,7 @@ Pushing a tag such as `v1.0.1` builds the apps on GitHub, opens each one on Appl
 [yt-dlp](https://github.com/yt-dlp/yt-dlp) (Unlicense), [Deno](https://github.com/denoland/deno) (MIT) and [FFmpeg](https://ffmpeg.org) (GPL; [source](https://ffmpeg.org/download.html)). The FFmpeg builds come from [Martin Riedl](https://ffmpeg.martin-riedl.de) (Mac) and [gyan.dev](https://www.gyan.dev/ffmpeg/builds/) (Windows). Audio analysis uses [essentia.js](https://github.com/MTG/essentia.js) (AGPL-3.0).
 
 The `scripts/phone-dedupe` tool and the older `backend` / `exntension` experiments are not part of the apps.
+
+## License
+
+[AGPL-3.0](LICENSE).
