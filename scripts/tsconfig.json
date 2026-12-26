@@ -1,0 +1,4 @@
+{
+  "extends": "../lens/tsconfig.json",
+  "include": ["**/*.ts"]
+}

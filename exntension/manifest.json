@@ -1,0 +1,24 @@
+{
+    "manifest_version": 3,
+    "name": "YouTube Music Auto Downloader",
+    "description": "Sends current song info from YouTube Music to local backend.",
+    "version": "1.0.0",
+    "permissions": [
+        "scripting",
+        "activeTab"
+    ],
+    "host_permissions": [
+        "*://music.youtube.com/*",
+        "http://localhost:5000/*"
+    ],
+    "content_scripts": [
+        {
+            "matches": [
+                "*://music.youtube.com/*"
+            ],
+            "js": [
+                "content.js"
+            ]
+        }
+    ]
+}

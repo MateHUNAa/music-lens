@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Music Lens</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="3" /><path d="M12 6a6 6 0 0 1 6 6" /></svg>
+        <h1>Music Lens</h1>
+      </div>
+      <button id="quit" class="link-btn quit" hidden>Quit Music Lens</button>
+    </header>
+
+    <section class="import">
+      <label for="inputs">Playlist links or music folders</label>
+      <div class="import-row">
+        <textarea id="inputs" rows="1" spellcheck="false" aria-describedby="inputs-hint"
+          placeholder="https://music.youtube.com/playlist?list=...   or   E:\Music\Playlist"></textarea>
+        <button id="analyze" class="btn btn-primary">Analyze</button>
+      </div>
+      <p id="inputs-hint" class="hint">One per line: YouTube, YouTube Music, SoundCloud or a folder on this computer. Ctrl+Enter to start.</p>
+    </section>
+
+    <div class="activity">
+      <p id="status" class="status" role="status" hidden></p>
+      <div id="progress" class="progress" role="progressbar" aria-label="Analysis progress" aria-valuemin="0" hidden><span id="progress-fill"></span></div>
+    </div>
+
+    <section id="errors-box" class="errors" aria-live="polite" hidden>
+      <div class="errors-head">
+        <strong id="errors-title"></strong>
+        <button id="errors-close" class="link-btn">Dismiss</button>
+      </div>
+      <ul id="errors"></ul>
+    </section>
+
+    <main class="library">
+      <dl id="summary" class="summary" hidden>
+        <div><dt>Tracks</dt><dd id="sum-count"></dd></div>
+        <div><dt>Set length</dt><dd id="sum-length"></dd></div>
+        <div><dt>BPM range</dt><dd id="sum-bpm"></dd></div>
+        <div><dt>Most common key</dt><dd id="sum-key"></dd></div>
+      </dl>
+
+      <div id="table-wrap" class="table-wrap" hidden>
+        <table class="tracks">
+          <thead>
+            <tr>
+              <th class="c-num" scope="col"><button data-sort="added" title="Original order">#</button></th>
+              <th class="c-track" scope="col"><button data-sort="title">Track</button></th>
+              <th class="c-bpm" scope="col"><button data-sort="bpm">BPM</button></th>
+              <th class="c-key" scope="col"><button data-sort="key" title="Camelot wheel order">Key</button></th>
+              <th class="c-mood" scope="col"><button data-sort="mood">Mood</button></th>
+              <th class="c-sound" scope="col"><span title="Low, mid and high frequency balance">Sound</span></th>
+              <th class="c-level" scope="col"><button data-sort="level">Level</button></th>
+              <th class="c-time" scope="col"><button data-sort="time">Time</button></th>
+            </tr>
+          </thead>
+          <tbody id="grid"></tbody>
+        </table>
+      </div>
+
+      <div id="empty" class="empty">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="18" cy="16" r="3" /></svg>
+        <h2>Analyze a playlist to get started</h2>
+        <ol>
+          <li>Paste a playlist link or a folder path above</li>
+          <li>Compare BPM, key and mood for every track</li>
+          <li>Save the set as a folder of MP3 or WAV files</li>
+        </ol>
+      </div>
+    </main>
+
+    <footer id="save-row" class="exportbar" hidden>
+      <div class="field">
+        <label for="playlist-name">Playlist folder name</label>
+        <input id="playlist-name" type="text" spellcheck="false" placeholder="Friday warm-up" />
+      </div>
+      <fieldset class="segmented">
+        <legend>Format</legend>
+        <label><input type="radio" name="format" value="original" checked /><span>MP3 (quick)</span></label>
+        <label><input type="radio" name="format" value="wav" /><span>WAV for DJing</span></label>
+      </fieldset>
+      <label class="check"><input id="numbered" type="checkbox" checked /> Number tracks</label>
+      <button id="save-playlist" class="btn btn-accent">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16" /></svg>
+        Save as folder
+      </button>
+      <span id="save-note" class="save-note" role="status"></span>
+    </footer>
+
+    <script type="module" src="./app.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,71 @@
+name: Release
+
+# Push a tag such as v1.0.0 to build the apps, test them on each system and publish them.
+# "Run workflow" does the same without publishing.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.14
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.x"
+      - run: bun install --frozen-lockfile
+      - run: bunx tsc --noEmit -p lens
+      - run: python scripts/build.py
+        env:
+          VERSION: ${{ github.ref_name }}
+      - uses: actions/upload-artifact@v7
+        with:
+          name: apps
+          path: dist/release/*.zip
+          compression-level: 0
+
+  test:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { runner: macos-15, file: Music-Lens-Mac-Apple-Silicon.zip }
+          - { runner: macos-15-intel, file: Music-Lens-Mac-Intel.zip }
+          - { runner: windows-latest, file: Music-Lens-Windows.zip }
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.x"
+      - uses: actions/download-artifact@v8
+        with:
+          name: apps
+          path: apps
+      - run: python scripts/smoke_test.py apps/${{ matrix.file }}
+        timeout-minutes: 15
+
+  publish:
+    needs: test
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: apps
+          path: apps
+      - run: gh release create "$GITHUB_REF_NAME" apps/*.zip --title "Music Lens $GITHUB_REF_NAME" --notes-file .github/release-notes.md
+        env:
+          GH_TOKEN: ${{ github.token }}

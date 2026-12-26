@@ -1,0 +1,31 @@
+{
+  "name": "music-download",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^5.9.2"
+  },
+  "scripts": {
+    "start": "bun run backend/nowPlaying.ts",
+    "lens": "bun run lens/server.ts",
+    "build:app": "python scripts/build.py",
+    "phone-dedupe": "bun run scripts/phone-dedupe.ts"
+  },
+  "dependencies": {
+    "@types/chrome": "^0.1.6",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.3",
+    "@types/node": "^24.3.1",
+    "cors": "^2.8.5",
+    "essentia.js": "^0.1.3",
+    "expres": "^0.0.5",
+    "express": "^5.1.0",
+    "node-fetch": "^3.3.2",
+    "node-id3": "^0.2.9",
+    "ts-node": "^10.9.2"
+  }
+}
